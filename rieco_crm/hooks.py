@@ -247,3 +247,77 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+permission_query_conditions = {
+    "Lead": "rieco_crm.api.sales_eng.lead_permission_query"
+}
+
+
+
+
+
+
+
+
+# app_include_js = [
+#     "public/js/rieco_dashboard/styles.js",
+#     "public/js/rieco_dashboard/utils.js",
+#     "public/js/rieco_dashboard/dashboard.js",
+#     "public/js/rieco_dashboard/lead_management.js",
+#     "public/js/rieco_dashboard/rfq.js",
+#     "public/js/rieco_dashboard/offers.js",
+#     "public/js/rieco_dashboard/orders.js",
+#     "public/js/rieco_dashboard/funnel.js",
+#     "public/js/rieco_dashboard/workflow.js",
+#     "public/js/rieco_dashboard/new_enquiry.js",
+#     "public/js/rieco_dashboard/index.js"
+# ]
+
+
+app_include_js = [
+    "/assets/rieco_crm/js/onerieco_workbench/styles.js",
+
+    # # CORE
+    # "/assets/rieco_crm/js/onerieco_workbench/core/layout.js",
+    # "/assets/rieco_crm/js/onerieco_workbench/core/utils.js",
+    # "/assets/rieco_crm/js/onerieco_workbench/core/router.js",
+
+    # DASHBOARD
+    "/assets/rieco_crm/js/onerieco_workbench/modules/dashboard/dashboard.js",
+
+    # LEAD
+    "/assets/rieco_crm/js/onerieco_workbench/modules/lead/lead_management.js",
+    "/assets/rieco_crm/js/onerieco_workbench/modules/lead/new_enquiry.js",
+    "/assets/rieco_crm/js/onerieco_workbench/modules/lead/new_lead.js",
+
+    # RFQ
+    "/assets/rieco_crm/js/onerieco_workbench/modules/rfq/rfq_register.js",
+    "/assets/rieco_crm/js/onerieco_workbench/modules/rfq/new_rfq.js",
+    # "/assets/rieco_crm/js/onerieco_workbench/modules/rfq/rfq_detail.js",
+
+    # OFFER
+    "/assets/rieco_crm/js/onerieco_workbench/modules/offer/offer_management.js",
+    "/assets/rieco_crm/js/onerieco_workbench/modules/offer/create_offer.js",
+    "/assets/rieco_crm/js/onerieco_workbench/modules/offer/offer_workflow.js",
+
+    # ORDER
+    "/assets/rieco_crm/js/onerieco_workbench/modules/order/order_register.js",
+    "/assets/rieco_crm/js/onerieco_workbench/modules/order/new_order.js",
+
+    # ANALYTICS
+    "/assets/rieco_crm/js/onerieco_workbench/modules/analytics/funnel.js",
+
+    # MAIN
+    # "/assets/rieco_crm/js/onerieco_workbench/app.js"
+]
+
+
+
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["dt", "in", ["Lead", "Sales Order"]]
+        ]
+    }
+]
+
