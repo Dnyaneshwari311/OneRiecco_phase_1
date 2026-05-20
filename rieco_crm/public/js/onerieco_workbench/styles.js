@@ -20,7 +20,7 @@ function add_custom_css() {
 
         .onerieco-sidebar {
             width: 260px;
-            background: #1e293b;
+            background: rgb(30, 41, 59);
             color: #fff;
         }
 

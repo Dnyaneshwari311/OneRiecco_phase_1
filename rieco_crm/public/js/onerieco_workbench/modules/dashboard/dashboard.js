@@ -30,10 +30,7 @@ function load_dashboard_content() {
                 <span class="fy-tag">FY 2026-27</span>
             </div>
 
-            <div class="user-profile">
-                <span class="avatar" id="dashboardAvatar">U</span>
-                <span class="user-text" id="dashboardUser">Loading...</span>
-            </div>
+            
         </div>
 
         <div class="form-wrapper">

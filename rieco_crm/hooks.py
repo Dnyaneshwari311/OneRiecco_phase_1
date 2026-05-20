@@ -248,15 +248,18 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 permission_query_conditions = {
-    "Lead": "rieco_crm.api.sales_eng.lead_permission_query"
+    "Lead": "rieco_crm.api.sales_eng.lead_permission_query",
+    "Sales Order": "rieco_crm.api.sales_eng.sales_order_permission_query",
+    "Customer RFQ": "rieco_crm.api.sales_eng.customer_rfq_permission_query",
+    "Product Offer Details": "rieco_crm.api.sales_eng.product_offer_permission_query"
 }
 
 
 
+# inside your custom app's hooks.py
+# inside your_custom_app/hooks.py
 
-
-
-
+update_website_context = "rieco_crm.api.auth.verify_homepage_access"
 
 # app_include_js = [
 #     "public/js/rieco_dashboard/styles.js",
@@ -305,7 +308,10 @@ app_include_js = [
 
     # ANALYTICS
     "/assets/rieco_crm/js/onerieco_workbench/modules/analytics/funnel.js",
-
+    
+    "assets/rieco_crm/js/onerieco_workbench/modules/user/create_user.js",
+    "assets/rieco_crm/js/onerieco_workbench/modules/user/user_list.js",
+   
     # MAIN
     # "/assets/rieco_crm/js/onerieco_workbench/app.js"
 ]
@@ -318,6 +324,18 @@ fixtures = [
         "filters": [
             ["dt", "in", ["Lead", "Sales Order"]]
         ]
-    }
+    },
+    # 2️⃣ Client Scripts
+    {
+        "dt": "Client Script",
+        "filters": [
+            ["name", "in", [
+                "Filter Regiona Manager On The Basis Of Territory",
+                "Auto Select Lead Based On Role"
+                
+                
+            ]]
+        ]
+    },
 ]
 

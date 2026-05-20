@@ -307,7 +307,7 @@ function load_lead_management_content() {
     $("#dynamic-content").html(`
         <div class="top-header">
             <span class="page-title">Lead Management</span>
-            <div class="user-profile"><span class="avatar">LM</span><span class="user-text">Lead View</span></div>
+            
         </div>
         <div class="form-wrapper">
             <div class="form-card">
@@ -322,7 +322,7 @@ function load_lead_management_content() {
                     <select id="qualification-filter" class="custom-input" style="width:180px">
                         <option value="">All Qualification</option><option>Unqualified</option><option>In Process</option><option>Qualified</option><option>Stale</option>
                     </select>
-                    <button class="btn-onerieco-primary" id="new-lead-btn">+ New Lead</button>
+                    <button class="btn-onerieco-primary" id="new-lead-btn">+ New Enquiry</button>
                     
                 </div>
                 <div id="lead-table" class="lead-table-wrapper"></div>
@@ -544,7 +544,7 @@ function bind_lead_management_events() {
 
     // 2. Handle "+ New Lead" Button Click
     $(document).off("click", "#new-lead-btn").on("click", "#new-lead-btn", function() {
-        load_view("new-lead");
+        load_view("new-enquiry");
     });
 
     // 3. Handle Status Updates (Open, Escalate, etc.)

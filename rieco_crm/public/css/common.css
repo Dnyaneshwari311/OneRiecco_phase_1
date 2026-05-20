@@ -1,0 +1,147 @@
+/* =========================
+GLOBAL
+========================= */
+
+body{
+    background:#f3f6fb;
+    font-family:Arial, sans-serif;
+    margin:0;
+    padding:0;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.custom-navbar{
+    width:100%;
+    background:#002855;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:9999;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+.nav-container{
+    max-width:1400px;
+    margin:auto;
+    padding:0 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:72px;
+}
+
+/* LOGO */
+.logo-img img{
+    height:48px;
+    width:auto;
+    display:block;
+}
+
+/* NAV LINKS */
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+.nav-links li{
+    position:relative;
+}
+
+.nav-links a{
+    display:block;
+    padding:14px 16px;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+}
+
+/* DROPDOWN */
+.dropdown-menu{
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:230px;
+    background:white;
+    border-radius:10px;
+    padding:10px 0;
+    display:none;
+    box-shadow:0 8px 24px rgba(0,0,0,0.15);
+}
+
+.dropdown:hover > .dropdown-menu{
+    display:block;
+}
+
+.dropdown-menu a{
+    color:#0f172a;
+    padding:12px 18px;
+}
+
+/* SUBMENU */
+.dropdown-submenu{
+    position:relative;
+}
+
+.sub-menu{
+    position:absolute;
+    top:0;
+    left:100%;
+    min-width:220px;
+    background:white;
+    border-radius:10px;
+    display:none;
+}
+
+.dropdown-submenu:hover .sub-menu{
+    display:block;
+}
+
+/* HAMBURGER */
+.hamburger{
+    display:none;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+}
+
+#menu-toggle{
+    display:none;
+}
+
+/* MOBILE */
+@media(max-width:992px){
+
+    .hamburger{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:72px;
+        left:0;
+        width:100%;
+        background:#002855;
+        flex-direction:column;
+        display:none;
+    }
+
+    #menu-toggle:checked ~ .nav-links{
+        display:flex;
+    }
+
+    .nav-links li{
+        width:100%;
+    }
+
+    .nav-links a{
+        width:100%;
+    }
+}

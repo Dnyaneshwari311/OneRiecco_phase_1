@@ -57,6 +57,12 @@ function init_router() {
             case "funnel":
                 load_funnel_page();
                 break;
+
+            // USER CREATION
+            case "user-creation":
+                load_user_creation_page();
+                break;
+                
         }
     });
 }

@@ -19,10 +19,7 @@ function load_new_enquiry_page() {
                 <span class="fy-tag">FY 2026-27</span>
             </div>
 
-            <div class="user-profile">
-                <span class="avatar">U</span>
-                <span class="user-text">${frappe.session.user}</span>
-            </div>
+            
         </div>
 
         <div class="form-wrapper">

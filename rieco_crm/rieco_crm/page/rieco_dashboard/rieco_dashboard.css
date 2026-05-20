@@ -6,7 +6,7 @@ function add_custom_css() {
         .no-navbar .navbar, .no-navbar .page-head { display: none !important; }
         .onerieco-container { display: flex; height: 100vh; width: 100vw; position: fixed; top: 0; left: 0; z-index: 1001; background: #f8fafc; font-family: 'Inter', sans-serif; }
         
-        .onerieco-sidebar { width: 260px; background: #1e293b; color: #f1f5f9; display: flex; flex-direction: column; flex-shrink: 0; height: 100%; overflow-y: auto; }
+        .onerieco-sidebar { width: 260px; background: #002855; color: #f1f5f9; display: flex; flex-direction: column; flex-shrink: 0; height: 100%; overflow-y: auto; }
         .brand-area { padding: 25px 20px; border-bottom: 1px solid #334155; }
         .brand-name { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
         .brand-sub { font-size: 11px; color: #94a3b8; }
@@ -89,3 +89,223 @@ function add_custom_css() {
 
     /* $("<style>").html(css).appendTo("head");
 } */
+
+/* ==============================
+   USER CREATION PAGE
+============================== */
+
+.rieco-page{
+    padding:30px;
+    background:#f8fafc;
+    min-height:100vh;
+}
+
+.rieco-page-header{
+    margin-bottom:25px;
+}
+
+.rieco-page-header h2{
+    font-size:28px;
+    font-weight:700;
+    color:#0f172a;
+    margin-bottom:5px;
+}
+
+.rieco-page-header p{
+    color:#ffffff;
+    margin:0;
+}
+
+.rieco-card{
+    background:#ffffff;
+    border-radius:16px;
+    padding:30px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.06);
+    border:1px solid #e2e8f0;
+}
+
+.rieco-card label{
+    font-weight:600;
+    margin-bottom:8px;
+    display:block;
+    color:#334155;
+}
+
+.rieco-card .form-control{
+    height: 40px;
+    background:#ffffff !important;
+    border:1px solid #dbe2ea;
+    color:#111827;
+}
+
+.rieco-card .form-control:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.req{
+    color:red;
+}
+
+.password-box{
+    position:relative;
+}
+
+.toggle-pass{
+    position:absolute;
+    top:12px;
+    right:15px;
+    cursor:pointer;
+    color:#ffffff;
+}
+
+.create-custom-user-btn{
+    background:#2563eb !important;
+    border:1px solid #2563eb !important;
+    color:#fff !important;
+    padding:10px 24px;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.create-custom-user-btn:hover{
+    background:#1d4ed8 !important;
+    border-color:#1d4ed8 !important;
+}
+
+.user-list-header{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+}
+
+.user-list-actions{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:15px;
+    width:100%;
+}
+.search-box{
+    position:relative;
+}
+
+.search-box i{
+    position:absolute;
+    left:12px;
+    top:12px;
+    color:#64748b;
+}
+
+.search-box input{
+    width:260px;
+    padding-left:35px;
+    background:#fff !important;
+}
+
+.add-user-btn{
+    background:#2563eb !important;
+    border-color:#2563eb !important;
+    border-radius:10px;
+    padding:10px 18px;
+    font-weight:600;
+}
+
+.role-checkboxes{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    margin-top:10px;
+}
+
+.role-checkboxes .form-check{
+    min-width:200px;
+}
+
+.role-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.role-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+.role-item .form-check-input {
+    margin-top: 0;
+}
+
+
+.top-right-header {
+    height: 60px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 25px;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.top-user-dropdown {
+    position: relative;
+}
+
+.top-user-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.top-user-btn i.fa-user-circle {
+    font-size: 22px;
+    color: #334155;
+}
+
+.top-user-menu {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 220px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    display: none;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.top-user-info {
+    padding: 15px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.menu-divider {
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.top-menu-item {
+    padding: 14px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.top-menu-item:hover {
+    background: #f1f5f9;
+}
+
+.top-menu-item i {
+    margin-right: 10px;
+}

@@ -1,3 +1,175 @@
+// frappe.pages['rieco-dashboard'].on_page_load = function (wrapper) {
+
+//     let page = frappe.ui.make_app_page({
+//         parent: wrapper,
+//         title: '',
+//         single_column: true
+//     });
+
+//     // 1. FORCE HIDE ALL ERP ELEMENTS
+//     $("body").addClass("no-navbar");
+//     $(".navbar, .page-head, .header-main, .sidebar-left").hide();
+    
+//     // 2. STRIP ERP WRAPPER PADDING
+//     $(wrapper).find(".layout-main-section").css("padding", "0");
+//     $(wrapper).find(".page-container").css("margin", "0").css("max-width", "100%").css("padding", "0");
+
+//     // 3. MAIN HTML STRUCTURE
+//     $(wrapper).find(".layout-main-section").html(`
+//         <div class="onerieco-container">
+//             <div class="onerieco-sidebar">
+//                 <div class="brand-area">
+//                     <div class="brand-name">OneRIECO</div>
+//                     <div class="brand-sub">Business Workbench</div>
+//                     <div class="brand-phase">PHASE 1 DEMO</div>
+//                 </div>
+
+//                 <div class="sidebar-nav">
+//                     <div class="nav-label">SALES CRM</div>
+//                     <div class="nav-item" data-view="dashboard">
+//                         <i class="fa fa-th-large"></i> Dashboard
+//                     </div>
+//                     <div class="nav-item" data-view="leads">
+//                         <i class="fa fa-users"></i> Enquiry Management
+//                         <span class="badge-count lead-count">0</span>
+//                     </div>
+//                     <div class="nav-item" data-view="new-enquiry">
+//     <i class="fa fa-plus-square"></i> New Enquiry
+// </div>
+                   
+
+//                     <div class="nav-label">RFQ MANAGEMENT</div>
+//                     <div class="nav-item" data-view="rfq"><i class="fa fa-file-text-o"></i> RFQ Register 
+//                     <span class="badge-count rfq-count">0</span></div>
+//                     <div class="nav-item" data-view="new-rfq"><i class="fa fa-plus-circle"></i> New RFQ</div>
+//                     <div class="nav-item" data-view="rfq-detail">
+//                             <i class="fa fa-list"></i> RFQ Detail View
+//                         </div>
+
+//                     <div class="nav-label">OFFER MANAGEMENT</div>
+//                     <div class="nav-item" data-view="offers">
+//                         <i class="fa fa-file-text-o"></i> Offers / Quotations
+//                         <span class="badge-count quote-count">0</span>
+//                     </div>
+//                     <div class="nav-item" data-view="offer-form">
+//                         <i class="fa fa-plus-circle"></i> Create Offer
+//                     </div>
+//                     <div class="nav-item" data-view="workflows">
+//                         <i class="fa fa-file-text-o"></i> Offer Workflows
+//                     </div>
+//                 </div>
+                
+                  
+
+//                     <div class="nav-label">ORDER BOOKING</div>
+
+//                 <div class="nav-item" data-view="orders">
+//                     <i class="fa fa-file-text-o"></i> Order Register 
+//                     <span class="badge-count order-count">0</span>
+//                 </div>
+
+//                 <div class="nav-item" data-view="orders-form">
+//                     <i class="fa fa-plus-circle"></i> New Order Booking
+//                 </div>
+
+               
+
+
+//                 <div class="nav-label">ANALYTICS</div>
+
+//                 <div class="nav-item" data-view="funnel">
+//                     <i class="fa fa-bar-chart"></i> Funnel & Reports
+//                 </div>
+
+//                 <div class="nav-label">USER CREATION</div>
+//                 <div class="nav-item" data-view="user-creation">
+//                     <i class="fa fa-user-plus"></i> Create User
+                    
+//                 </div>
+//                 <div class="nav-item" data-view="user-list">
+//     <i class="fa fa-users"></i> User List
+    
+// </div>
+
+//                 <div style="margin-top:auto; padding:20px; border-top: 1px solid #334155;">
+//                      <div class="user-profile" style="color: white; margin-bottom: 15px;">
+//                         <span class="avatar" id="sideAvatar">U</span>
+//                         <span class="user-text" id="sideUser">User</span>
+//                     </div>
+//                     <button class="btn-onerieco-ghost" onclick="window.history.back()" style="color:#94a3b8; font-size:12px; width:100%; text-align:left; padding:0;">
+//                         <i class="fa fa-arrow-left"></i> Exit Workbench
+//                     </button>
+//                 </div>
+//             </div>
+
+//             <div class="onerieco-main" id="dynamic-content"></div>
+//         </div>
+//     `);
+
+//     add_custom_css();
+//     load_view('dashboard');
+//     bind_sidebar_navigation();
+//     load_counts();
+//     load_user();
+// };
+
+
+// // =====================
+// // NAVIGATION
+// // =====================
+// function bind_sidebar_navigation() {
+//     $(document).off("click", ".nav-item").on("click", ".nav-item", function() {
+//         let view = $(this).data("view");
+//         if (view) load_view(view);
+//     });
+// }
+
+// function load_view(view) {
+//     $(".nav-item").removeClass("active");
+//     $(`.nav-item[data-view="${view}"]`).addClass("active");
+    
+//     if (view === "dashboard") load_dashboard_content();
+//     else if (view === "leads") load_lead_management_content();
+//     else if (view === "new-lead") load_new_lead_content();
+//     else if (view === "new-enquiry") load_new_enquiry_page()
+//     else if (view === "offers") load_offers_content();
+//     else if (view === "workflows") load_workflow_page();
+//       // NEW
+//     else if (view === "rfq") load_rfq_list();
+//     else if (view === "new-rfq") load_new_rfq();
+//     else if (view === "rfq-detail") {
+
+//     if (!window.current_rfq) {
+
+//         $("#dynamic-content").html(`
+//             <div style="padding:20px;">
+//                 <h4>Select an RFQ to view details</h4>
+//                 <p>Go to RFQ Register and click on any RFQ.</p>
+//             </div>
+//         `);
+
+//         return;
+//     }
+
+//     load_rfq_detail_view(window.current_rfq);
+// }
+//     // else if (view === "orders") load_order_list();
+//     else if (view === "orders") load_order_register_page();
+//     else if (view === "orders-form") load_new_order_booking();
+//     else if (view === "funnel") load_funnel_page();
+//     else if (view === "offer-form") load_offer_form();
+//    // USER CREATION
+//     else if (view === "user-creation") {
+//         load_user_creation_page();
+//     }
+//     else if (view === "user-list") {
+//     load_user_list_page();
+// }
+//     ;
+// }
+
+
+
 frappe.pages['rieco-dashboard'].on_page_load = function (wrapper) {
 
     let page = frappe.ui.make_app_page({
@@ -14,7 +186,7 @@ frappe.pages['rieco-dashboard'].on_page_load = function (wrapper) {
     $(wrapper).find(".layout-main-section").css("padding", "0");
     $(wrapper).find(".page-container").css("margin", "0").css("max-width", "100%").css("padding", "0");
 
-    // 3. MAIN HTML STRUCTURE
+    // 3. MAIN HTML STRUCTURE (FIXED CLOSED TAGS & CONTAINERS)
     $(wrapper).find(".layout-main-section").html(`
         <div class="onerieco-container">
             <div class="onerieco-sidebar">
@@ -34,17 +206,13 @@ frappe.pages['rieco-dashboard'].on_page_load = function (wrapper) {
                         <span class="badge-count lead-count">0</span>
                     </div>
                     <div class="nav-item" data-view="new-enquiry">
-    <i class="fa fa-plus-square"></i> New Enquiry
-</div>
+                        <i class="fa fa-plus-square"></i> New Enquiry
+                    </div>
                    
-
                     <div class="nav-label">RFQ MANAGEMENT</div>
-                    <div class="nav-item" data-view="rfq"><i class="fa fa-file-text-o"></i> RFQ Register 
-                    <span class="badge-count rfq-count">0</span></div>
+                    <div class="nav-item" data-view="rfq"><i class="fa fa-file-text-o"></i> RFQ Register <span class="badge-count rfq-count">0</span></div>
                     <div class="nav-item" data-view="new-rfq"><i class="fa fa-plus-circle"></i> New RFQ</div>
-                    <div class="nav-item" data-view="rfq-detail">
-                            <i class="fa fa-list"></i> RFQ Detail View
-                        </div>
+                    <div class="nav-item" data-view="rfq-detail"><i class="fa fa-list"></i> RFQ Detail View</div>
 
                     <div class="nav-label">OFFER MANAGEMENT</div>
                     <div class="nav-item" data-view="offers">
@@ -56,30 +224,29 @@ frappe.pages['rieco-dashboard'].on_page_load = function (wrapper) {
                     </div>
                     <div class="nav-item" data-view="workflows">
                         <i class="fa fa-file-text-o"></i> Offer Workflows
-                        <span class="badge-count">0</span>
                     </div>
-                </div>
-                
-                  
 
                     <div class="nav-label">ORDER BOOKING</div>
+                    <div class="nav-item" data-view="orders">
+                        <i class="fa fa-file-text-o"></i> Order Register 
+                        <span class="badge-count order-count">0</span>
+                    </div>
+                    <div class="nav-item" data-view="orders-form">
+                        <i class="fa fa-plus-circle"></i> New Order Booking
+                    </div>
 
-                <div class="nav-item" data-view="orders">
-                    <i class="fa fa-file-text-o"></i> Order Register 
-                    <span class="badge-count order-count">0</span>
-                </div>
+                    <div class="nav-label">ANALYTICS</div>
+                    <div class="nav-item" data-view="funnel">
+                        <i class="fa fa-bar-chart"></i> Funnel & Reports
+                    </div>
 
-                <div class="nav-item" data-view="orders-form">
-                    <i class="fa fa-plus-circle"></i> New Order Booking
-                </div>
-
-               
-
-
-                <div class="nav-label">ANALYTICS</div>
-
-                <div class="nav-item" data-view="funnel">
-                    <i class="fa fa-bar-chart"></i> Funnel & Reports
+                    <div class="nav-label">USER CREATION</div>
+                    <div class="nav-item" data-view="user-creation">
+                        <i class="fa fa-user-plus"></i> Create User
+                    </div>
+                    <div class="nav-item" data-view="user-list">
+                        <i class="fa fa-users"></i> User List
+                    </div>
                 </div>
                 
                 <div style="margin-top:auto; padding:20px; border-top: 1px solid #334155;">
@@ -93,7 +260,30 @@ frappe.pages['rieco-dashboard'].on_page_load = function (wrapper) {
                 </div>
             </div>
 
-            <div class="onerieco-main" id="dynamic-content"></div>
+            <div class="onerieco-main">
+                <div class="top-right-header">
+                    <div class="top-user-dropdown">
+                        <div class="top-user-btn" id="topUserBtn">
+                            <i class="fa fa-user-circle"></i>
+                            <span id="topUserName">User</span>
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+
+                        <div class="top-user-menu" id="topUserMenu" style="display: none; position: absolute; right: 0; background: white; border: 1px solid #ccc; z-index: 999; min-width: 160px; box-shadow: 0px 4px 6px rgba(0,0,0,0.1);">
+                            <div class="top-user-info" style="padding: 10px; color: #333;">
+                                Logged in as <br>
+                                <strong id="topUserEmail"></strong>
+                            </div>
+                            <div class="menu-divider" style="border-top: 1px solid #eee;"></div>
+                            <div class="top-menu-item" id="logoutBtn" style="padding: 10px; cursor: pointer; color: red;">
+                                <i class="fa fa-sign-out"></i> Logout
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dynamic-content"></div>
+            </div>
         </div>
     `);
 
@@ -102,8 +292,10 @@ frappe.pages['rieco-dashboard'].on_page_load = function (wrapper) {
     bind_sidebar_navigation();
     load_counts();
     load_user();
+    
+    // **CRITICAL FIX**: Call the user menu dropdown setup function here
+    setup_user_menu(); 
 };
-
 
 // =====================
 // NAVIGATION
@@ -122,35 +314,98 @@ function load_view(view) {
     if (view === "dashboard") load_dashboard_content();
     else if (view === "leads") load_lead_management_content();
     else if (view === "new-lead") load_new_lead_content();
-    else if (view === "new-enquiry") load_new_enquiry_page()
+    else if (view === "new-enquiry") load_new_enquiry_page();
     else if (view === "offers") load_offers_content();
     else if (view === "workflows") load_workflow_page();
-      // NEW
     else if (view === "rfq") load_rfq_list();
     else if (view === "new-rfq") load_new_rfq();
     else if (view === "rfq-detail") {
-
-    if (!window.current_rfq) {
-
-        $("#dynamic-content").html(`
-            <div style="padding:20px;">
-                <h4>Select an RFQ to view details</h4>
-                <p>Go to RFQ Register and click on any RFQ.</p>
-            </div>
-        `);
-
-        return;
+        if (!window.current_rfq) {
+            $("#dynamic-content").html(`
+                <div style="padding:20px;">
+                    <h4>Select an RFQ to view details</h4>
+                    <p>Go to RFQ Register and click on any RFQ.</p>
+                </div>
+            `);
+            return;
+        }
+        load_rfq_detail_view(window.current_rfq);
     }
-
-    load_rfq_detail_view(window.current_rfq);
-}
-    // else if (view === "orders") load_order_list();
     else if (view === "orders") load_order_register_page();
     else if (view === "orders-form") load_new_order_booking();
     else if (view === "funnel") load_funnel_page();
     else if (view === "offer-form") load_offer_form();
+    // USER CREATION
+    else if (view === "user-creation") {
+        load_user_creation_page();
+    }
+    else if (view === "user-list") {
+    load_user_list_page();
+}
     ;
 }
+
+// =====================================================
+// USER MENU (FIXED WITH EXPLICIT EVENT SEPARATION)
+// =====================================================
+function setup_user_menu() {
+    let user = frappe.session.user_fullname || frappe.session.user;
+    $("#topUserName").text(user);
+    $("#topUserEmail").text(frappe.session.user);
+
+    // TOGGLE DROPDOWN
+    $(document).off("click", "#topUserBtn").on("click", "#topUserBtn", function (e) {
+        e.stopPropagation();
+        $("#topUserMenu").toggle();
+    });
+
+    // CLOSE MENU IF CLICKED OUTSIDE
+    $(document).on("click", function () {
+        $("#topUserMenu").hide();
+    });
+
+    // LOGOUT TRIGGER
+    // ALTERNATIVE PROGRAMMATIC METHOD
+    $(document).off("click", "#logoutBtn").on("click", "#logoutBtn", function (e) {
+        e.stopPropagation();
+        
+        frappe.confirm(
+            "Are you sure you want to logout?",
+            function () {
+                frappe.call({
+                    method: "logout",
+                    callback: function(r) {
+                        // Force replace the current browser window history state 
+                        // so the user cannot press "Back" to see the logout page
+                        window.location.replace("http://localhost:8000");
+                    }
+                });
+            }
+        );
+    });
+}
+// =====================================================
+// LOAD USER
+// =====================================================
+function load_user() {
+    let full_name = frappe.session.user_fullname || frappe.session.user;
+    let first_letter = full_name.charAt(0).toUpperCase();
+
+    $("#sideUser").text(full_name);
+    $("#sideAvatar").text(first_letter);
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // /* ================= RFQ ================= */
